@@ -1,0 +1,9 @@
+Night margin per order (expect -21.52): -21.52
+Day margin per order (expect 97.17): 97.17
+Night store cost allocated (expect 2,060,800): 2060800
+Refund rate night % (expect 2.72): 2.72
+Refund rate day % (expect 1.81): 1.81
+Rows saved: 316981 | file size MB: 7.0
+        group  users
+free_delivery  21098
+      control  20902

@@ -1,0 +1,7 @@
+step,rows_removed,rows_left
+Raw rows,0,340249
+Remove test orders,917,339332
+Remove duplicate rows,3685,335647
+Remove cancelled orders,8661,326986
+Move refund rows to a separate table,10005,316981
+FINAL: delivered orders,0,316981

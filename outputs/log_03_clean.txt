@@ -1,0 +1,57 @@
+Rows where city disagrees with the store's city: 0
+Time range after conversion: 2026-08-03 06:00:31 to 2026-11-23 05:03:47
+Duplicate groups: 3685 | group sizes: [2]
+Groups whose copies disagree on time/customer/gmv/status/city: 0
+Old method (only fully identical raw rows) would have found: 1133
+Refund ids that end with -R: 10005 of 10005
+Refunds linked to a delivered order: 10005 | not linked: 0
+Same customer as original: 10005 of 10005
+Refund time minus original time (hours):
+count    10005.0
+mean         6.0
+std          0.0
+min          6.0
+25%          6.0
+50%          6.0
+75%          6.0
+max          6.0
+dtype: float64
+Refund amount as a share of original GMV:
+count    10005.000000
+mean         0.600069
+std          0.231331
+min          0.199978
+25%          0.400000
+50%          0.600000
+75%          0.800000
+max          1.000000
+dtype: float64
+Night flag: refund row vs original order
+orig_is_night  False  True 
+is_night                   
+False           5702   1357
+True            2946      0
+
+=================== M1 WATERFALL ===================
+                                step  rows_removed  rows_left
+                            Raw rows             0     340249
+                  Remove test orders           917     339332
+               Remove duplicate rows          3685     335647
+             Remove cancelled orders          8661     326986
+Move refund rows to a separate table         10005     316981
+             FINAL: delivered orders             0     316981
+
+=================== ISSUES FOUND (M1) ===================
+City spellings fixed (rows changed): 102359
+Rows with UTC timestamps converted to IST: 102224
+Test orders removed: 917
+Duplicate rows removed: 3685
+Refund rows separated: 10005
+Cancelled rows removed: 8661
+
+=================== ANSWERS ===================
+Q1  delivered orders after cleaning: 316981
+Q10 duplicate rows removed: 3685
+Q11 raw rows with UTC timestamps: 102224
+
+Saved: outputs/orders_clean.csv, outputs/refunds_clean.csv, outputs/cleaning_waterfall.csv

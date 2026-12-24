@@ -1,0 +1,68 @@
+Refunds with no matching original order: 0
+
+=========== CHECKS ===========
+Orders since launch: 173726 | first day: 2026-09-28 | last day: 2026-11-22
+Nights since launch: 56 (expect 56)
+Night-enabled stores: 16 of 28
+Night orders at stores that are NOT night-enabled: 0
+Store-nights: 896 | with at least one order: 896 | EMPTY: 0
+Total night store cost: Rs 2,060,800
+
+=========== ANSWERS ===========
+Q1 -> 316,981 delivered orders after cleaning
+Q2 -> 1. Bengaluru Rs 32,123,772; 2. Mumbai Rs 29,164,027; 3. Gurugram Rs 17,017,373; 4. Hyderabad Rs 16,815,853
+                  gmv   refunds     net_gmv
+Bengaluru  32768929.0  645157.0  32123772.0
+Mumbai     29750190.0  586163.0  29164027.0
+Gurugram   17351667.0  334294.0  17017373.0
+Hyderabad  17133020.0  317167.0  16815853.0
+Q3 -> 16.89% of orders since launch are night orders (29,343 of 173,726)
+Q4 -> night AOV Rs 475.08; day AOV Rs 575.30
+Q5 -> on-time night 80.31%; day 66.58%
+Q6 -> margin per order: night Rs -21.52; day Rs 97.17
+
+--- Margin build-up per order (Rs) ---
+                      night     day
+GMV                  475.08  575.30
+Net revenue          113.71  138.99
+Rider cost            58.00   34.81
+Packaging              7.00    7.00
+Night store cost      70.23    0.00
+Contribution margin  -21.52   97.17
+Q7 -> Hyderabad (Rs -52.14 per night order)
+           orders  margin_before_store  store_cost  margin_per_order
+city                                                                
+Bengaluru   10070            497384.28    515200.0             -1.77
+Gurugram     5239            249820.05    515200.0            -50.65
+Hyderabad    5061            251303.83    515200.0            -52.14
+Mumbai       8973            430778.42    515200.0             -9.41
+Q8 -> 85.72% of 8,968 night customers placed 2+ night orders (alternative reading, 2+ orders of any hour: 97.97%)
+Q9 -> refund rate night 2.72%; day 1.81%
+Q10 -> 3,685 duplicate rows removed from real orders (raw file has 3,702 repeated order_ids; 17 were copies of test orders)
+Q11 -> 102,224 raw rows have UTC timestamps
+Q12 -> see the experiment script (next step)
+
+=========== M2: MARGIN PER ORDER BY HOUR BAND ===========
+           orders          gmv     aov  net_revenue  margin_before_store  store_cost  margin_per_order
+hour_band                                                                                             
+00-04       29343  13940154.26  475.08   3336581.57           1429286.57   2060800.0            -21.52
+04-08        4329   2499061.77  577.28    603655.57            426166.57         0.0             98.44
+08-12       26216  15018862.30  572.89   3630302.75           2555446.75         0.0             97.48
+12-16       30504  17676590.63  579.48   4266858.23           3016194.23         0.0             98.88
+16-20       43957  25183644.81  572.92   6087051.47           4284814.47         0.0             97.48
+20-24       39377  22685491.67  576.11   5479396.74           3747691.74         0.0             95.17
+
+=========== M2: MARGIN PER ORDER BY CITY AND HOUR BAND ===========
+hour_band  00-04  04-08  08-12  12-16  16-20  20-24
+city                                               
+Bengaluru   -1.8  100.9   97.2   99.6   97.0   94.4
+Gurugram   -50.7   95.8   98.5   99.0   98.3   95.4
+Hyderabad  -52.1   99.9   96.5   98.0   97.9   95.7
+Mumbai      -9.4   96.6   97.8   98.5   97.3   95.5
+
+=========== BREAK-EVEN ===========
+Margin per night order before store cost: Rs 48.71
+Orders per store-night actually received: 32.7
+Orders per store-night needed to cover Rs 2,300: 47.2
+
+Saved: outputs/answer_table.csv, m2_by_band.csv, m2_by_city_band.csv

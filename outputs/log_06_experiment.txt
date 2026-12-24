@@ -1,0 +1,81 @@
+Assigned users with no customers row: 0
+Orders since launch from customers outside the experiment: 0
+
+=========== 1. RANDOMISATION CHECK ===========
+Users: free_delivery 21098 | control 20902
+50/50 split test p-value: 0.3413
+City balance (chi-square p-value): 0.4925
+city           Bengaluru  Gurugram  Hyderabad  Mumbai
+group                                                
+control            0.341     0.182      0.178   0.299
+free_delivery      0.344     0.177      0.177   0.303
+tenure_days: control 256.569 | free_delivery 253.617 | p = 0.0088
+pre_orders: control 3.414 | free_delivery 3.408 | p = 0.8257
+Rule: p-values above 0.05 mean the groups look alike before the test.
+
+=========== 2. DELIVERY FEE PAID BY GROUP ===========
+Night orders:
+delivery_fee    0.0    25.0
+group                      
+control            0  13589
+free_delivery  15754      0
+Day orders (should look the same in both groups):
+delivery_fee    15.0
+group               
+control        71512
+free_delivery  72871
+Promo codes on night orders:
+group       control  free_delivery
+promo_code                        
+NIGHT15        2480           2837
+none          11109          12917
+
+=========== 3. EFFECT OF FREE DELIVERY (since launch) ===========
+                                                metric  control  free_delivery     diff   ci_low  ci_high  lift_pct  lift_ci_low  lift_ci_high  p_value
+          Night conversion (share with 1+ night order)   0.2118         0.2153   0.0035  -0.0043   0.0114    1.6675      -2.0651        5.4002   0.3773
+                  Night orders per assigned user (Q12)   0.6501         0.7467   0.0966   0.0670   0.1262   14.8550       9.9865       19.7235   0.0000
+                          Day orders per assigned user   3.4213         3.4539   0.0326  -0.0260   0.0912    0.9537      -0.7673        2.6747   0.2752
+                        Any order since launch (share)   0.8946         0.8950   0.0004  -0.0055   0.0063    0.0459      -0.6104        0.7022   0.8909
+                        Night AOV (Rs per night order) 474.5427       475.5359   0.9932  -4.2067   6.1932    0.2093      -0.8877        1.3063   0.7081
+               Night delivery fee per night order (Rs)  25.0000        -0.0000 -25.0000 -25.0000 -25.0000 -100.0000    -100.0000     -100.0000   0.0000
+        Night margin per order, before store cost (Rs)  61.9853        37.2584 -24.7269 -25.8681 -23.5857  -39.8916     -41.3899      -38.3932   0.0000
+Night margin per assigned user, before store cost (Rs)  40.2984        27.8211 -12.4774 -14.1554 -10.7994  -30.9625     -34.3630      -27.5619   0.0000
+
+Q12 -> night orders per assigned user: free_delivery 0.7467, control 0.6501, lift 14.85% (95% CI 9.99% to 19.72%, p = 0.0000)
+Note: the fixed night store cost is the same for both groups, so the margin gap before store cost is also the gap after it.
+
+=========== 4. NIGHT ORDERS PER ASSIGNED USER, BY WEEK ===========
+group    control  free_delivery  lift_pct
+week_no                                  
+9         0.0794         0.1084   36.5735
+10        0.0789         0.1003   27.1882
+11        0.0851         0.0954   12.0466
+12        0.0790         0.0904   14.4234
+13        0.0801         0.0883   10.1906
+14        0.0815         0.0917   12.5093
+15        0.0819         0.0880    7.4668
+16        0.0843         0.0842   -0.0289
+
+Effect in the first launch week (extra night orders per user): 0.02388 | p = 0.0
+Change in the effect per week: -0.00337 | 95% CI [-0.00425, -0.0025] | p = 0.0
+A negative change with a small p-value means the lift fades over time (novelty effect).
+weeks 9-12: control 0.0806 | free_delivery 0.0986 | lift 22.37%
+weeks 13-16: control 0.0819 | free_delivery 0.0880 | lift 7.46%
+
+=========== 5. BY CITY ===========
+Night orders per assigned user:
+group      control  free_delivery  lift_pct
+city                                       
+Bengaluru   0.6646         0.7359   10.7359
+Gurugram    0.6280         0.7654   21.8788
+Hyderabad   0.6449         0.7124   10.4676
+Mumbai      0.6503         0.7681   18.1175
+Night margin per assigned user before store cost (Rs):
+group      control  free_delivery    diff
+city                                     
+Bengaluru   41.090         28.238 -12.853
+Gurugram    38.355         27.929 -10.426
+Hyderabad   40.806         26.578 -14.227
+Mumbai      40.275         28.010 -12.265
+
+Saved: outputs/experiment_results.csv, outputs/experiment_weekly.csv

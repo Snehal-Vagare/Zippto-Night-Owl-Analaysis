@@ -1,0 +1,29 @@
+History: 2026-09-28 to 2026-11-22 | forecast: 2026-11-23 to 2026-12-20
+
+=========== HOLD-OUT ERROR (mean absolute error, orders per day, last 14 days) ===========
+            last-7-day mean  same weekday last week  flat   dow  dow+trend
+series                                                                    
+Bengaluru               9.9                    10.5  12.7  12.5       12.7
+Mumbai                 14.9                    13.5  14.9  15.4       17.3
+Gurugram                5.5                     6.8   5.7   6.8        6.4
+Hyderabad               7.7                     7.9   8.0   7.9        5.8
+All cities             17.5                    19.4  25.1  23.4       22.8
+Model chosen (lowest total error over the four cities): flat
+Only 14 days are held out, so this is a rough guide, not proof.
+
+=========== NIGHT ORDERS: NEXT 28 DAYS (as run, about half the users on free delivery) ===========
+    series  last_28_days_actual  forecast_28d_median    lo80    hi80    lo95    hi95  orders_per_store_night
+ Bengaluru               4844.0               5034.5  4923.0  5144.0  4865.0  5202.0                    45.0
+    Mumbai               4418.0               4482.0  4377.0  4589.0  4326.0  4645.0                    40.0
+  Gurugram               2567.0               2620.0  2543.0  2699.0  2504.0  2742.0                    23.4
+ Hyderabad               2451.0               2529.0  2451.9  2609.0  2412.0  2653.0                    22.6
+All cities              14280.0              14673.0 14490.0 14862.1 14397.0 14970.0                    32.8
+Break-even is about 47 orders per store-night when half the users get free delivery.
+
+=========== SCENARIOS, ALL CITIES, NEXT 28 DAYS ===========
+                              forecast_28d_median     lo95     hi95  orders_per_store_night
+Nobody gets free delivery                 13649.7  13265.8  14041.5                    30.5
+Everybody gets free delivery              15674.9  15250.8  16094.9                    35.0
+Break-even orders per store-night: about 37 if nobody gets free delivery, about 62 if everybody does.
+Caution: the free-delivery lift was fading, so a downward trend can push that group's forecast too low.
+Saved: outputs/forecast_daily.csv, forecast_summary.csv, forecast_scenarios.csv, forecast.png

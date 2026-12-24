@@ -1,0 +1,26 @@
+tenure_days summary:
+count    42000.0
+mean       255.1
+std        115.5
+min         56.0
+25%        154.0
+50%        256.0
+75%        355.0
+max        455.0
+Correlation of tenure with night orders: 0.0077
+Correlation of pre-launch orders with night orders: 0.0082
+
+=========== DOES THE TENURE GAP CHANGE THE RESULT? ===========
+Simple: extra night orders per user 0.0966 (95% CI 0.0670 to 0.1262), lift 14.85%, p = 1.644e-10
+Adjusted for tenure, pre-launch orders, city: extra night orders per user 0.0968 (95% CI 0.0672 to 0.1265), lift 14.89%, p = 1.495e-10
+
+=========== BONUS: DO NIGHT CUSTOMERS ALSO ORDER MORE IN THE DAY? ===========
+(descriptive only, not causal: heavy customers are heavy at every hour)
+            n_day  pre_orders
+night_user                   
+False       3.437       3.399
+True        3.439       3.454
+Users in each group:
+night_user
+False    33032
+True      8968

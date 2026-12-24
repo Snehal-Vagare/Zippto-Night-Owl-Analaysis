@@ -1,0 +1,25 @@
+Night orders where the store city differs from the customer's city: 0
+
+=========== NIGHT PROFIT BY CITY AND SCENARIO (since launch, Rs) ===========
+     city                       scenario  night_orders  margin_before_store  store_cost    profit  margin_per_order  orders_per_store_night  breakeven_orders_per_store_night
+Bengaluru     1 as run (about half free)       10070.0             497384.3    515200.0  -17815.7              -1.8                    45.0                              46.6
+Bengaluru    2 nobody gets free delivery        9552.4             590630.2    515200.0   75430.2               7.9                    42.6                              37.2
+Bengaluru 3 everybody gets free delivery       10577.9             405886.3    515200.0 -109313.7             -10.3                    47.2                              59.9
+ Gurugram     1 as run (about half free)        5239.0             249820.0    515200.0 -265380.0             -50.7                    23.4                              48.2
+ Gurugram    2 nobody gets free delivery        4726.7             288697.7    515200.0 -226502.3             -47.9                    21.1                              37.7
+ Gurugram 3 everybody gets free delivery        5760.8             210223.0    515200.0 -304977.0             -52.9                    25.7                              63.0
+Hyderabad     1 as run (about half free)        5061.0             251303.8    515200.0 -263896.2             -52.1                    22.6                              46.3
+Hyderabad    2 nobody gets free delivery        4809.4             304328.9    515200.0 -210871.1             -43.8                    21.5                              36.3
+Hyderabad 3 everybody gets free delivery        5312.8             198221.8    515200.0 -316978.2             -59.7                    23.7                              61.6
+   Mumbai     1 as run (about half free)        8973.0             430778.4    515200.0  -84421.6              -9.4                    40.1                              47.9
+   Mumbai    2 nobody gets free delivery        8220.5             509114.3    515200.0   -6085.7              -0.7                    36.7                              37.1
+   Mumbai 3 everybody gets free delivery        9709.8             354073.8    515200.0 -161126.2             -16.6                    43.3                              63.1
+
+=========== ALL FOUR CITIES TOGETHER ===========
+                                night_orders  margin_before_store  store_cost    profit  margin_per_order
+scenario                                                                                                 
+1 as run (about half free)           29343.0            1429286.6   2060800.0 -631513.4             -21.5
+2 nobody gets free delivery          27309.0            1692771.1   2060800.0 -368028.9             -13.5
+3 everybody gets free delivery       31361.4            1168405.0   2060800.0 -892395.0             -28.5
+
+Saved: outputs/scenarios_by_city.csv

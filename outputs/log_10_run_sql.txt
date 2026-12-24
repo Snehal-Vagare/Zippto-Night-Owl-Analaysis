@@ -1,0 +1,95 @@
+Cleaning tables built.
+
+===== Q1 Delivered orders after cleaning (all 16 weeks)
+ delivered_orders
+           316981
+
+===== Q2 Net GMV by city since launch, ranked
+     city    net_gmv  rnk
+Bengaluru 32123772.0    1
+   Mumbai 29164027.0    2
+ Gurugram 17017373.0    3
+Hyderabad 16815853.0    4
+
+===== Q3 Share of orders since launch that are night orders
+ orders_since_launch  night_orders  night_share_pct
+              173726       29343.0            16.89
+
+===== Q4 Average order value, night and day
+period    aov
+   day 575.30
+ night 475.08
+
+===== Q5 On-time percentage, night and day
+period  on_time_pct
+   day        66.58
+ night        80.31
+
+===== Q6 Contribution margin per order, night and day
+period  margin_per_order
+ night            -21.52
+   day             97.17
+
+===== Q7 Night margin per order by city, most negative first
+     city  night_orders  night_margin_per_order
+Hyderabad          5061                  -52.14
+ Gurugram          5239                  -50.65
+   Mumbai          8973                   -9.41
+Bengaluru         10070                   -1.77
+
+===== Q8 Night repeat rate
+ night_customers  repeaters  repeat_rate_pct
+            8968     7687.0            85.72
+
+===== Q9 Refund rate (refunded GMV as % of GMV), night and day
+period  refund_rate_pct
+   day             1.81
+ night             2.72
+
+===== Q10 Duplicate rows removed
+ duplicate_rows_removed  repeated_ids_in_raw_file
+                   3685                      3702
+
+===== Q11 Raw rows with UTC timestamps
+ utc_rows
+   102224
+
+===== Q12 Night orders per assigned user, by experiment group, and the lift
+ free_delivery  control  lift_pct
+        0.7467   0.6501     14.85
+
+===== M2 Margin per order by city and 4-hour band since launch
+     city  band_start_hour  orders  margin_per_order
+Bengaluru                0   10070             -1.77
+Bengaluru                4    1432            100.88
+Bengaluru                8    8835             97.19
+Bengaluru               12   10203             99.62
+Bengaluru               16   14848             96.97
+Bengaluru               20   13361             94.44
+ Gurugram                0    5239            -50.65
+ Gurugram                4     789             95.82
+ Gurugram                8    4624             98.52
+ Gurugram               12    5479             98.96
+ Gurugram               16    7915             98.29
+ Gurugram               20    6963             95.43
+Hyderabad                0    5061            -52.14
+Hyderabad                4     768             99.90
+Hyderabad                8    4755             96.47
+Hyderabad               12    5435             98.05
+Hyderabad               16    7749             97.89
+Hyderabad               20    6874             95.72
+   Mumbai                0    8973             -9.41
+   Mumbai                4    1340             96.56
+   Mumbai                8    8002             97.80
+   Mumbai               12    9387             98.52
+   Mumbai               16   13445             97.32
+   Mumbai               20   12179             95.52
+
+===== CHECK AGAINST THE PANDAS RESULTS
+OK       Q1 delivered orders | sql: 316981 | pandas: 316981
+OK       Q10 duplicates removed | sql: 3685 | pandas: 3685
+OK       Q11 UTC rows | sql: 102224 | pandas: 102224
+OK       Orders since launch | sql: 173726 | pandas: 173726
+OK       Night orders since launch | sql: 29343 | pandas: 29343
+OK       Nights since launch | sql: 56 | pandas: 56
+OK       Night store cost | sql: 2060800 | pandas: 2060800

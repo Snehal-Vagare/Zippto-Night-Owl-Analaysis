@@ -1,0 +1,29 @@
+Refund time minus original order time (hours):
+count    10005.0
+mean         6.0
+std          0.0
+min          6.0
+25%          6.0
+50%          6.0
+75%          6.0
+max          6.0
+Refunds stamped at exactly the order's time: 0 of 10005
+Same night/day flag as the original: 5702
+Same launch flag as the original: 9972
+Refund amount as a share of the original GMV:
+count    10005.000
+mean         0.600
+std          0.231
+min          0.200
+25%          0.400
+50%          0.600
+75%          0.800
+max          1.000
+
+BY THE ORIGINAL ORDER (used in the answers)
+  night: refunded Rs 378,998 of Rs 13,940,154 GMV = 2.72%
+  day: refunded Rs 1,503,783 of Rs 83,063,651 GMV = 1.81%
+
+BY THE REFUND ROW'S OWN TIMESTAMP
+  night: refunded Rs 517,113 of Rs 13,940,154 GMV = 3.71%
+  day: refunded Rs 1,378,885 of Rs 83,063,651 GMV = 1.66%

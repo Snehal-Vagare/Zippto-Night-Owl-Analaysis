@@ -1,0 +1,13 @@
+question,answer
+Q1,"316,981 delivered orders after cleaning"
+Q2,"1. Bengaluru Rs 32,123,772; 2. Mumbai Rs 29,164,027; 3. Gurugram Rs 17,017,373; 4. Hyderabad Rs 16,815,853"
+Q3,"16.89% of orders since launch are night orders (29,343 of 173,726)"
+Q4,night AOV Rs 475.08; day AOV Rs 575.30
+Q5,on-time night 80.31%; day 66.58%
+Q6,margin per order: night Rs -21.52; day Rs 97.17
+Q7,Hyderabad (Rs -52.14 per night order)
+Q8,"85.72% of 8,968 night customers placed 2+ night orders (alternative reading, 2+ orders of any hour: 97.97%)"
+Q9,refund rate night 2.72%; day 1.81%
+Q10,"3,685 duplicate rows removed from real orders (raw file has 3,702 repeated order_ids; 17 were copies of test orders)"
+Q11,"102,224 raw rows have UTC timestamps"
+Q12,see the experiment script (next step)
