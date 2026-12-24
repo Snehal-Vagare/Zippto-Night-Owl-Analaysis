@@ -2,10 +2,10 @@
 
 Data analysis of Zippto's night-delivery launch: data cleaning, unit economics,
 a free-delivery experiment, a forecast, and a Streamlit dashboard.
-
-**Live dashboard:** (add link)
+**Repo:** https://github.com/Snehal-Vagare/Zippto-Night-Owl-Analaysis
+**Live dashboard:** https://zippto-night-owl-snehal.streamlit.app/
 **Report (PDF):** report/Zippto_Night_Owl_Report.pdf
-**CFO memo (PDF):** report/Zippto_CFO_Memo.pdf
+**CFO memo (PDF):** report/Zippto_CFO_Memo.pdf 
 
 ## Main finding
 Night orders lose money (-Rs 21.52 per order vs +Rs 97.17 for day orders), mainly because each
